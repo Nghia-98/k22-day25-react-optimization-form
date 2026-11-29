@@ -1,16 +1,35 @@
-# React + Vite
+# Day 25 - React Optimization & Form
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Repo: (https://github.com/Nghia-98/k22-day25-react-optimization-form)
 
-Currently, two official plugins are available:
+Demo: (https://k22-day25-react-optimization-form.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+2 bài tập độc lập trong cùng 1 project, điều hướng bằng React Router:
 
-## React Compiler
+- **Bài 1 — Tối ưu bộ lọc 1.000 sản phẩm** (`/`): tìm kiếm theo tên, lọc
+  theo danh mục, sắp xếp theo giá. Toàn bộ logic lọc/sắp xếp nằm trong
+  `useMemo`, chỉ phụ thuộc `searchText`/`category`/`sortType` — state
+  `count` (dùng để test re-render) đổi không làm tính lại danh sách.
+- **Bài 2 — Đăng ký tài khoản** (`/register`): form dùng `react-hook-form`
+  + Zod validate (`registerSchema.js`), xử lý trạng thái submit bất đồng
+  bộ (disable nút + "Đang xử lý..." trong lúc giả lập gọi API).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Cài đặt & chạy dự án
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev      # chạy dev server
+npm run build    # build production ra dist/
+npm run preview  # xem thử bản build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Cấu trúc chính
+
+- `src/pages/ProductListPage.jsx`: `PRODUCTS` (1.000 sản phẩm mẫu) khai
+  báo module scope trong cùng file; state `count`/`searchText`/`category`/
+  `sortType`; `useMemo` lọc + sắp xếp (copy mảng trước khi `.sort()`, không
+  mutate `PRODUCTS` gốc).
+- `src/schemas/registerSchema.js`: Zod schema + `.refine()` check mật khẩu
+  nhập lại khớp mật khẩu.
+- `src/pages/RegisterPage.jsx`: form dùng `useForm` + `zodResolver`.
+- `src/components/Layout.jsx`: header + nav điều hướng 2 route.
